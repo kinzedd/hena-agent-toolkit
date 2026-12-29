@@ -49,6 +49,8 @@ def validate_manifest(data: Any) -> list[str]:
         errors.append("capabilities must be a list of non-empty strings")
     elif len(set(caps)) != len(caps):
         errors.append("capabilities must not contain duplicates")
+    if "metadata" in data and not isinstance(data["metadata"], dict):
+        errors.append("metadata must be an object")
     return errors
 
 

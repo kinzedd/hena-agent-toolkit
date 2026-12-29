@@ -8,10 +8,13 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import threading
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Iterator
+
+_WRITE_LOCK = threading.RLock()
 
 UNKNOWN = "UNKNOWN"
 EVENT_TYPES = frozenset({"task_created", "task_state_changed", "provider_result", "diagnostic"})
@@ -70,12 +73,16 @@ class EventLog:
 
     def append(self, event: AgentEvent) -> bool:
         """Append unless the event_id is already present. Returns True if written."""
-        if event.event_id in {e.event_id for e in self.read()}:
-            return False
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        with self.path.open("a", encoding="utf-8") as fh:
-            fh.write(json.dumps(event.to_dict(), ensure_ascii=False) + "\n")
-        return True
+        errors = validate_event(event.to_dict())
+        if errors:
+            raise ValueError("; ".join(errors))
+        with _WRITE_LOCK:
+            if event.event_id in {e.event_id for e in self.read()}:
+                return False
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            with self.path.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(event.to_dict(), ensure_ascii=False) + "\n")
+            return True
 
     def read(self) -> Iterator[AgentEvent]:
         if not self.path.exists():

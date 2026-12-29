@@ -61,6 +61,26 @@ result = MockProvider().run(ProviderRequest(prompt="Say hello", task_id=task.tas
 state = transition(state, TaskState.SUCCEEDED if result.ok else TaskState.FAILED)
 ```
 
+## Conformance and reliability tools
+
+- Run `python examples/conformance_demo.py` for synthetic provider contract checks.
+- Use `hena_agent_toolkit.simulator.FaultProvider` to simulate failures.
+- Use `hena_agent_toolkit.replay.replay` to verify task lifecycle event sequences.
+- See `schemas/` for language-independent JSON contracts.
+- Run `python examples/benchmark.py --count 1000` for local event throughput.
+- Event appends are serialized within one Python process; cross-process writes
+  and concurrent snapshot replacement require external coordination.
+
+```sh
+hena-agent-check test
+hena-agent-check simulate --scenario timeout
+hena-agent-check replay events.jsonl
+```
+
+The timeout example intentionally exits nonzero to demonstrate a failed check.
+
+See [conformance documentation](docs/conformance.md).
+
 ## Scope and honesty notes
 
 - This is a **selective extraction**, first published 30 December 2026. The
