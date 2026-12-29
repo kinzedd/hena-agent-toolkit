@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased 0.2.0
+
+- Provider contract smoke tests and deterministic fault simulation.
+- JSON schemas for task and capability contracts.
+- Strict lifecycle event replay, in-process append locking and metadata validation.
+- CLI commands, synthetic examples, benchmark harness and regression tests.
+
 ## Public history
 
 - **2026-12-30** — First public release (0.1.0): selective extraction of
