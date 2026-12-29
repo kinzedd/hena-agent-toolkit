@@ -71,6 +71,14 @@ state = transition(state, TaskState.SUCCEEDED if result.ok else TaskState.FAILED
 - Event appends are serialized within one Python process; cross-process writes
   and concurrent snapshot replacement require external coordination.
 
+```sh
+hena-agent-check test
+hena-agent-check simulate --scenario timeout
+hena-agent-check replay events.jsonl
+```
+
+The timeout example intentionally exits nonzero to demonstrate a failed check.
+
 See [conformance documentation](docs/conformance.md).
 
 ## Scope and honesty notes
