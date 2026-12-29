@@ -69,6 +69,11 @@ state = transition(state, TaskState.SUCCEEDED if result.ok else TaskState.FAILED
   application code that is not part of this release. See `CHANGELOG.md`.
 - Development is AI-assisted and owner-directed; that workflow is described
   in `CONTRIBUTING.md` rather than hidden.
+- Visibility note: this repository is initially public for a
+  seven-calendar-day evaluation period from 30 December 2026, after which
+  the owner will review visibility and any program obligations before
+  committing to longer-term public maintenance. The MIT grant for copies
+  obtained while public is not revoked by any later visibility change.
 - Not included, by design: the HENA Hub application, its orchestration and
   provider-integration implementations, artwork and characters, and any
   unreleased features. Nothing here depends on private code.
